@@ -1075,7 +1075,7 @@ class _InstructorHomeScreenState extends ConsumerState<InstructorHomeScreen> {
     final user = ref.watch(authProvider).user;
     final userName = (user != null && user.fullName.isNotEmpty)
         ? user.fullName
-        : tr(ref, 'Guest Instructor');
+        : tr(ref, 'Guest');
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -1202,16 +1202,16 @@ class _InstructorHomeScreenState extends ConsumerState<InstructorHomeScreen> {
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
-                          children: const [
-                            Icon(
+                          children: [
+                            const Icon(
                               Icons.swap_horiz_rounded,
                               size: 15,
                               color: Color(0xFF86EFAC),
                             ),
-                            SizedBox(width: 4),
+                            const SizedBox(width: 4),
                             Text(
-                              'Student',
-                              style: TextStyle(
+                              tr(ref, 'Student'),
+                              style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 11.5,
                                 fontWeight: FontWeight.w700,

@@ -2552,6 +2552,20 @@ class _CourseQaTabState extends ConsumerState<_CourseQaTab> {
                   final studentName = q['user_name'] ?? q['student_name'] ?? 'Student';
                   final questionText = q['question_text'] ?? q['question'] ?? '';
                   final questionId = q['id']?.toString();
+                  final currentUser = ref.read(authProvider).user;
+                  final currentUserId = currentUser?.id;
+                  final questionUserId = (q['user_id'] ??
+                          q['student_id'] ??
+                          q['author_id'] ??
+                          (q['user'] is Map ? q['user']['id'] : null))
+                      ?.toString();
+                  final isAuthor = currentUserId != null &&
+                      questionUserId != null &&
+                      currentUserId == questionUserId;
+                  final isInstructor = currentUser != null &&
+                      currentUser.activeRole.name == 'instructor';
+                  final canDelete =
+                      questionId != null && (isAuthor || isInstructor);
                   final rawAnswers = q['answers'];
                   final answersList = (rawAnswers is List)
                       ? rawAnswers.whereType<Map<String, dynamic>>().toList()
@@ -2598,7 +2612,7 @@ class _CourseQaTabState extends ConsumerState<_CourseQaTab> {
                                   ),
                                 ),
                               ),
-                              if (questionId != null)
+                              if (canDelete)
                                 Material(
                                   color: Colors.transparent,
                                   child: InkWell(

@@ -1,16 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 
-class InstructorChatbotScreen extends StatefulWidget {
+class InstructorChatbotScreen extends ConsumerStatefulWidget {
   const InstructorChatbotScreen({super.key});
 
   @override
-  State<InstructorChatbotScreen> createState() => _InstructorChatbotScreenState();
+  ConsumerState<InstructorChatbotScreen> createState() => _InstructorChatbotScreenState();
 }
 
-class _InstructorChatbotScreenState extends State<InstructorChatbotScreen> {
+class _InstructorChatbotScreenState extends ConsumerState<InstructorChatbotScreen> {
   String _currentLanguage = 'English';
 
   final List<Map<String, dynamic>> _messages = [];
@@ -144,6 +146,12 @@ class _InstructorChatbotScreenState extends State<InstructorChatbotScreen> {
   @override
   void initState() {
     super.initState();
+    final langCode = ref.read(languageProvider);
+    _currentLanguage = switch (langCode) {
+      'hi' => 'हिन्दी',
+      'mr' => 'मराठी',
+      _ => 'English',
+    };
     _loadLanguage(_currentLanguage);
   }
 
@@ -210,7 +218,7 @@ class _InstructorChatbotScreenState extends State<InstructorChatbotScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Instructor Guide'),
+        title: Text(tr(ref, 'Instructor Guide')),
         centerTitle: true,
         backgroundColor: isDark ? AppColors.bgDark : AppColors.bgLight,
         elevation: 0,

@@ -1051,7 +1051,7 @@ class _CourseDetailsScreenState extends ConsumerState<CourseDetailsScreen>
     final authState = ref.read(authProvider);
     if (!authState.isAuthenticated) {
       final loggedIn = await RequireLoginDialog.show(context);
-      if (!loggedIn) return;
+      if (!loggedIn || !ref.read(authProvider).isAuthenticated) return;
     }
 
     final user = ref.read(authProvider).user;
@@ -1171,7 +1171,7 @@ class _CourseDetailsScreenState extends ConsumerState<CourseDetailsScreen>
     final authState = ref.read(authProvider);
     if (!authState.isAuthenticated) {
       final loggedIn = await RequireLoginDialog.show(context);
-      if (!loggedIn) return;
+      if (!loggedIn || !ref.read(authProvider).isAuthenticated) return;
     }
 
     final user = ref.read(authProvider).user;
@@ -1200,7 +1200,7 @@ class _CourseDetailsScreenState extends ConsumerState<CourseDetailsScreen>
     final authState = ref.read(authProvider);
     if (!authState.isAuthenticated) {
       final loggedIn = await RequireLoginDialog.show(context);
-      if (!loggedIn) return;
+      if (!loggedIn || !ref.read(authProvider).isAuthenticated) return;
     }
 
     final user = ref.read(authProvider).user;
@@ -1278,7 +1278,7 @@ class _CourseDetailsScreenState extends ConsumerState<CourseDetailsScreen>
     final authState = ref.read(authProvider);
     if (!authState.isAuthenticated) {
       final loggedIn = await RequireLoginDialog.show(context);
-      if (!loggedIn) return;
+      if (!loggedIn || !ref.read(authProvider).isAuthenticated) return;
     }
 
     final user = ref.read(authProvider).user;

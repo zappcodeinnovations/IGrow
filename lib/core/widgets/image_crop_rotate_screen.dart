@@ -194,6 +194,8 @@ class _ImageCropRotateScreenState extends State<ImageCropRotateScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primaryGreen,
                 foregroundColor: Colors.white,
+                disabledBackgroundColor: AppColors.primaryGreen.withValues(alpha: 0.7),
+                disabledForegroundColor: Colors.white,
                 elevation: 0,
                 padding: const EdgeInsets.symmetric(horizontal: 14),
                 shape: RoundedRectangleBorder(

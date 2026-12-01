@@ -618,7 +618,16 @@ class InstructorAnalyticsScreen extends ConsumerWidget {
             style: Theme.of(dialogContext).textTheme.bodyMedium?.copyWith(height: 1.5, color: AppColors.inkSoft),
           ),
           actions: [
-            TextButton(
+            OutlinedButton(
+              style: OutlinedButton.styleFrom(
+                shape: const StadiumBorder(),
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                side: BorderSide(
+                  color: Theme.of(dialogContext).brightness == Brightness.dark
+                      ? Colors.white24
+                      : Colors.grey.shade400,
+                ),
+              ),
               onPressed: () => Navigator.of(dialogContext).pop(),
               child: Text(tr(ref, 'Close')),
             ),

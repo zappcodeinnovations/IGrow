@@ -453,7 +453,7 @@ class _WishlistCard extends ConsumerWidget {
                       children: [
                         Text(
                           item.price == '0.00' || item.price == '0'
-                              ? 'Free'
+                              ? tr(ref, 'Free')
                               : '₹${item.price}',
                           style: TextStyle(
                             fontSize: 15,

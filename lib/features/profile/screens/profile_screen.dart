@@ -63,11 +63,13 @@ class ProfileScreen extends ConsumerWidget {
         ? user.email.trim()
         : 'learner@iagrow.in';
 
-    final displayName = (user?.fullName != null && user!.fullName.trim().isNotEmpty)
-        ? user.fullName.trim()
-        : (user?.name != null && user!.name.trim().isNotEmpty)
-            ? user.name.trim()
-            : tr(ref, 'Farmer');
+    final displayName = user == null
+        ? tr(ref, 'Guest')
+        : (user.fullName.trim().isNotEmpty)
+            ? user.fullName.trim()
+            : (user.name.trim().isNotEmpty)
+                ? user.name.trim()
+                : tr(ref, 'Farmer');
 
     return Scaffold(
       backgroundColor: isDark ? AppColors.bgDark : const Color(0xFFFBFBFA),
@@ -746,7 +748,7 @@ class ProfileScreen extends ConsumerWidget {
                         ),
                         trailing: Switch(
                           value: sheetIsDark,
-                          activeThumbColor: const Color(0xFF1B4D2E),
+                          activeThumbColor: AppColors.primaryGreen,
                           onChanged: (val) {
                             final newTheme = val ? ThemeMode.dark : ThemeMode.light;
                             sheetRef.read(themeProvider.notifier).setTheme(newTheme);
@@ -836,68 +838,79 @@ class ProfileScreen extends ConsumerWidget {
             children: [
               AppCard(
                 padding: const EdgeInsets.all(20),
-                child: Row(
+                child: Column(
                   children: [
-                    CircleAvatar(
-                      radius: 30,
-                      backgroundColor: AppColors.editorialPrimary,
-                      backgroundImage: user?.avatarUrl != null
-                          ? NetworkImage(user!.avatarUrl!) as ImageProvider
-                          : null,
-                      child: user?.avatarUrl == null
-                          ? Text(
-                              user?.fullName.isNotEmpty == true
-                                  ? user!.fullName[0].toUpperCase()
-                                  : 'U',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 20,
+                    Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 30,
+                          backgroundColor: AppColors.editorialPrimary,
+                          backgroundImage: user?.avatarUrl != null
+                              ? NetworkImage(user!.avatarUrl!) as ImageProvider
+                              : null,
+                          child: user?.avatarUrl == null
+                              ? Text(
+                                  user?.fullName.isNotEmpty == true
+                                      ? user!.fullName[0].toUpperCase()
+                                      : 'U',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 20,
+                                  ),
+                                )
+                              : null,
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                user == null
+                                    ? tr(ref, 'Guest')
+                                    : (user.fullName.trim().isNotEmpty
+                                        ? user.fullName.trim()
+                                        : 'Instructor'),
+                                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 17,
+                                    ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
-                            )
-                          : null,
-                    ),
-                    const SizedBox(width: 14),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            user?.fullName ?? 'Instructor',
-                            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 16,
-                                ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                              const SizedBox(height: 2),
+                              Text(
+                                user?.email ?? '',
+                                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                      color: isDark ? Colors.white70 : AppColors.editorialOnSurfaceVariant,
+                                      fontSize: 12.5,
+                                      fontWeight: isDark ? FontWeight.w500 : FontWeight.normal,
+                                    ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
                           ),
-                          const SizedBox(height: 2),
-                          Text(
-                            user?.email ?? '',
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                  color: isDark ? Colors.white70 : AppColors.editorialOnSurfaceVariant,
-                                  fontSize: 12.5,
-                                  fontWeight: isDark ? FontWeight.w500 : FontWeight.normal,
-                                ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 10),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF1B4D2E),
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                        visualDensity: VisualDensity.compact,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                      ),
-                      onPressed: () => context.push('/edit-profile'),
-                      child: Text(
-                        tr(ref, 'Edit Profile'),
-                        style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                    const SizedBox(height: 14),
+                    SizedBox(
+                      width: double.infinity,
+                      child: ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF1B4D2E),
+                          foregroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        onPressed: () => context.push('/edit-profile'),
+                        icon: const Icon(Icons.edit_outlined, size: 16),
+                        label: Text(
+                          tr(ref, 'Edit Profile'),
+                          style: const TextStyle(fontSize: 13, fontWeight: FontWeight.bold),
+                        ),
                       ),
                     ),
                   ],

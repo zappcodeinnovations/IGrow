@@ -160,9 +160,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
               : UserRole.farmer;
           final guestUser = UserModel(
             id: 'guest_${DateTime.now().millisecondsSinceEpoch}',
-            fullName: role == UserRole.instructor
-                ? 'Guest Instructor'
-                : 'Guest Student',
+            fullName: 'Guest',
             email: '',
             phone: '',
             activeRole: role,
@@ -194,9 +192,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
             : UserRole.farmer;
         final guestUser = UserModel(
           id: 'guest_${DateTime.now().millisecondsSinceEpoch}',
-          fullName: role == UserRole.instructor
-              ? 'Guest Instructor'
-              : 'Guest Student',
+          fullName: 'Guest',
           email: '',
           phone: '',
           activeRole: role,
@@ -215,9 +211,7 @@ class AuthNotifier extends StateNotifier<AuthState> {
             : UserRole.farmer;
         final guestUser = UserModel(
           id: 'guest_${DateTime.now().millisecondsSinceEpoch}',
-          fullName: role == UserRole.instructor
-              ? 'Guest Instructor'
-              : 'Guest Student',
+          fullName: 'Guest',
           email: '',
           phone: '',
           activeRole: role,

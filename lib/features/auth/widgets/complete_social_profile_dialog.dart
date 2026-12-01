@@ -113,6 +113,18 @@ class _CompleteSocialProfileDialogState
         _dismissDialog(true);
       }
     } catch (e) {
+      if (e is ApiException && e.statusCode == 401) {
+        await ref.read(authProvider.notifier).logout();
+        if (mounted) {
+          AppToast.show(
+            context,
+            e.message.isNotEmpty ? e.message : tr(ref, 'Session expired. Please login again.'),
+            isError: true,
+          );
+          _dismissDialog(false);
+        }
+        return;
+      }
       if (mounted) {
         String msg = tr(ref, 'Failed to save phone number. Please try again.');
         if (e is ApiException) {

@@ -712,13 +712,25 @@ class _InstructorKycScreenState extends ConsumerState<InstructorKycScreen> {
                   _buildReadOnlySummary(user, isDark, isVerified),
                   const SizedBox(height: 24),
                   if (!isVerified)
-                    Center(
-                      child: TextButton.icon(
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.primaryGreen,
+                          side: const BorderSide(color: AppColors.primaryGreen, width: 1.5),
+                          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                        ),
                         onPressed: () {
                           setState(() => _isEditingExisting = true);
                         },
                         icon: const Icon(Icons.edit_rounded, size: 18),
-                        label: Text(tr(ref, 'Update / Edit Submitted Details')),
+                        label: Text(
+                          tr(ref, 'Update / Edit Submitted Details'),
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
                       ),
                     ),
                 ] else ...[

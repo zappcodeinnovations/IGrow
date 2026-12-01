@@ -325,16 +325,16 @@ class _FarmerHomeScreenState extends ConsumerState<FarmerHomeScreen> {
                               ),
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
-                                children: const [
-                                  Icon(
+                                children: [
+                                  const Icon(
                                     Icons.swap_horiz_rounded,
                                     size: 16,
                                     color: Color(0xFF86EFAC),
                                   ),
-                                  SizedBox(width: 5),
+                                  const SizedBox(width: 5),
                                   Text(
-                                    'Instructor',
-                                    style: TextStyle(
+                                    tr(ref, 'Instructor'),
+                                    style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 12,
                                       fontWeight: FontWeight.w700,

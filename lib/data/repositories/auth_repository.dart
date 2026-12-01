@@ -962,7 +962,7 @@ class ApiAuthRepository implements AuthRepository {
     if (_currentUser == null) {
       _currentUser = UserModel(
         id: 'guest_${DateTime.now().millisecondsSinceEpoch}',
-        fullName: newRole == UserRole.instructor ? 'Guest Instructor' : 'Guest Student',
+        fullName: 'Guest',
         email: '',
         phone: '',
         activeRole: newRole,
